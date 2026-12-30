@@ -395,6 +395,8 @@
 "更多" = "More";
 "在歌单内查找" = "Search in Playlist";
 "排序方式" = "Sort By";
+"自定义顺序" = "Custom Order";
+"调整顺序" = "Reorder Songs";
 "添加时间（由新到旧）" = "Date Added (Newest First)";
 "添加时间（由旧到新）" = "Date Added (Oldest First)";
 "歌曲名" = "Song Name";

@@ -57,6 +57,7 @@ struct PlaylistDetailView: View {
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @Environment(\.colorScheme) private var colorScheme
     @State private var showFullDescription = false
+    @State private var showReorder = false
     @State private var isSubscribing = false
     @State private var isDeleting = false
     @State private var confirmDelete = false
@@ -379,10 +380,15 @@ struct PlaylistDetailView: View {
                 .pickerStyle(.inline)
                 .labelsHidden()
             } label: { Label("排序方式", systemImage: "arrow.up.arrow.down") }
+            Button { showReorder = true } label: { Label("调整顺序", systemImage: "line.3.horizontal") }
+                .disabled(model.isLoading || model.isLoadingMore || model.tracks.isEmpty)
             DownloadCollectionButton(tracks: model.tracks, owner: "playlist:\(playlistID)", name: detail.name,
                                      enabled: model.canDownloadAll, menuPresentation: true)
         } label: {
             PlaylistMoreLabel()
+        }
+        .sheet(isPresented: $showReorder) {
+            PlaylistReorderView(tracks: model.orderedTracks) { model.saveCustomOrder($0) }
         }
         .sheet(isPresented: $showFullDescription) {
             ScenePreservingScrollView {

@@ -6,12 +6,25 @@ final class PlaylistContent: ObservableObject {
     let playlistID: Int
     @Published var detail: PlaylistDetail?
     @Published var tracks: [Track] = [] {
-        didSet { orderedTracks = sortOrder.sorted(tracks) }
+        didSet { reorder() }
     }
     @Published var sortOrder: PlaylistTrackSort = .addedNewestFirst {
-        didSet { orderedTracks = sortOrder.sorted(tracks) }
+        didSet { reorder() }
     }
     private(set) var orderedTracks: [Track] = []
+
+    private func reorder() {
+        if sortOrder == .custom, let ids = PlaylistCustomOrder.load(playlistID) {
+            orderedTracks = PlaylistCustomOrder.apply(ids, to: tracks)
+        } else {
+            orderedTracks = sortOrder.sorted(tracks)
+        }
+    }
+
+    func saveCustomOrder(_ reordered: [Track]) {
+        PlaylistCustomOrder.save(reordered.map(\.id), for: playlistID)
+        sortOrder = .custom
+    }
     @Published var privileges: [Int: TrackPrivilege] = [:]
     @Published var isLoading = true
     @Published var isLoadingMore = false
@@ -37,6 +50,7 @@ final class PlaylistContent: ObservableObject {
         self.tracksLoader = tracksLoader
         self.snapshots = snapshots
         self.accountScope = accountScope
+        if PlaylistCustomOrder.load(playlistID) != nil { sortOrder = .custom }
     }
 
     var canDownloadAll: Bool {
