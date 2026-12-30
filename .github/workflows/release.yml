@@ -16,7 +16,7 @@ env:
   # built with the then-default Xcode (macOS SDK 26.5) crashed on the explore
   # page while the same commit built with Xcode 26.3 did not. Keep this in step
   # with ci.yml and the local development Xcode.
-  DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer
+  DEVELOPER_DIR: /Applications/Xcode_26.0.app/Contents/Developer
 
 jobs:
   release:
