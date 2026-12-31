@@ -1830,9 +1830,7 @@ private struct MiniPlayerAccessoryModifier: ViewModifier {
     /// with `LandscapeChromeBar`'s while out of sight.
     func body(content: Content) -> some View {
         #if compiler(>=6.2)
-        if #available(iOS 26.1, *) {
-            content.tabViewBottomAccessory(isEnabled: isEnabled) { accessory }
-        } else if #available(iOS 26.0, *) {
+        if #available(iOS 26.0, *) {
             content.tabViewBottomAccessory {
                 if isEnabled { accessory }
             }
