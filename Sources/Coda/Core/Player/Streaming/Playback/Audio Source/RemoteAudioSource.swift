@@ -259,7 +259,7 @@ public class RemoteAudioSource: AudioStreamSource {
         if seekOffset == 0 {
             if let qishuiURL = qishuiSourceURL, qishuiDecryptor == nil {
                 let queue = underlyingQueue
-                nonisolated(unsafe) weak let weakSelf = self
+                nonisolated(unsafe) weak var weakSelf = self
                 Task.detached(priority: .userInitiated) {
                     let context = await EncryptedAudio.resolveQishuiStream(for: qishuiURL)
                     queue.async {
